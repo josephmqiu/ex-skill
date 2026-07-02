@@ -60,11 +60,13 @@ git clone https://github.com/perkfly/ex-skill .claude/skills/create-ex
 git clone https://github.com/perkfly/ex-skill ~/.claude/skills/create-ex
 ```
 
-### Dependencies (optional)
+### Dependencies
 
 ```bash
 pip3 install -r requirements.txt
 ```
+
+> ⚠️ `pypinyin` is **required for Chinese nicknames** — without it no slug can be generated from a Chinese name (the tool fails with a clear error instead of silently colliding). Optional if you only use ASCII nicknames.
 
 ---
 

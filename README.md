@@ -66,11 +66,13 @@ git clone https://github.com/perkfly/ex-skill ~/.claude/skills/create-ex
 git clone https://github.com/perkfly/ex-skill ~/.openclaw/workspace/skills/create-ex
 ```
 
-### 依赖（可选）
+### 依赖
 
 ```bash
 pip3 install -r requirements.txt
 ```
+
+> ⚠️ 使用**中文昵称**时 `pypinyin` 为必需依赖：未安装时无法从中文昵称生成 slug，工具会明确报错并提示。仅使用英文昵称可跳过安装。
 
 ---
 

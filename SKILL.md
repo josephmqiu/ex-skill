@@ -210,6 +210,8 @@ Persona 摘要：
 
 用户确认后，执行以下写入操作：
 
+**0. 检查 slug 冲突**：若 `exes/{slug}` 目录已存在，**停止写入**，询问用户是换一个 slug 还是确认覆盖（覆盖前先用 `version_manager.py --action backup` 存档）。不要静默覆盖已有前任的数据。
+
 **1. 创建目录结构**（用 Bash）：
 ```bash
 mkdir -p exes/{slug}/versions
@@ -550,6 +552,8 @@ Confirm generation? Or need adjustments?
 ### Step 5: Write Files
 
 After user confirmation, execute the following:
+
+**0. Check for slug collision**: if `exes/{slug}` already exists, **stop** and ask the user to pick a different slug or explicitly confirm overwriting (archive first via `version_manager.py --action backup`). Never silently overwrite an existing ex.
 
 **1. Create directory structure** (Bash):
 ```bash

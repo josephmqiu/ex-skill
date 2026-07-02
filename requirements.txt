@@ -1,4 +1,5 @@
-# Optional: Chinese name → slug conversion
+# Required for Chinese nicknames (slug generation); optional for ASCII-only names
+# 中文昵称必需（用于生成 slug）；纯英文昵称可不装
 pypinyin>=0.48.0
 
 # Optional: Better EXIF support for more image formats (HEIC, TIFF, etc.)

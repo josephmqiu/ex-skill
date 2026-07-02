@@ -69,6 +69,8 @@ def slugify(name: str) -> str:
     """
     将姓名转为 slug。
     优先尝试 pypinyin（如已安装），否则 fallback 到简单处理。
+    无法生成有效 slug 时返回空字符串（例如：中文昵称 + 未安装 pypinyin），
+    由调用方决定如何处理，避免不同昵称静默撞车。
     """
     try:
         from pypinyin import lazy_pinyin
@@ -86,7 +88,7 @@ def slugify(name: str) -> str:
 
     import re
     slug = re.sub(r"_+", "_", slug).strip("_")
-    return slug if slug else "ex"
+    return slug
 
 
 def build_identity_string(meta: dict) -> str:
@@ -125,9 +127,14 @@ def create_skill(
     memories_content: str,
     persona_content: str,
 ) -> Path:
-    """创建新的前任 Skill 目录结构"""
+    """创建新的前任 Skill 目录结构。目标目录已存在时抛出 FileExistsError，防止静默覆盖。"""
 
     skill_dir = base_dir / slug
+    if skill_dir.exists():
+        raise FileExistsError(
+            f"{skill_dir} 已存在。请换一个 slug，"
+            f"或先用 version_manager.py 存档/手动备份后再删除，避免静默覆盖导致数据丢失"
+        )
     skill_dir.mkdir(parents=True, exist_ok=True)
 
     # 创建子目录
@@ -343,7 +350,14 @@ def main() -> None:
         if args.name:
             meta["name"] = args.name
 
-        slug = args.slug or slugify(meta.get("name", "ex"))
+        slug = args.slug or slugify(meta.get("name", ""))
+        if not slug:
+            print(
+                "错误：无法从昵称生成 slug（中文昵称需要安装 pypinyin：pip3 install pypinyin），"
+                "或请显式传入 --slug",
+                file=sys.stderr,
+            )
+            sys.exit(1)
 
         memories_content = ""
         if args.memories:
@@ -353,7 +367,11 @@ def main() -> None:
         if args.persona:
             persona_content = Path(args.persona).read_text(encoding="utf-8")
 
-        skill_dir = create_skill(base_dir, slug, meta, memories_content, persona_content)
+        try:
+            skill_dir = create_skill(base_dir, slug, meta, memories_content, persona_content)
+        except FileExistsError as e:
+            print(f"错误：{e}", file=sys.stderr)
+            sys.exit(1)
         print(f"✅ Skill 已创建：{skill_dir}")
         print(f"   触发词：/{slug}")
 
