@@ -348,10 +348,11 @@ python3 ${CLAUDE_SKILL_DIR}/tools/version_manager.py --action rollback --slug {s
 ```
 
 `/delete-ex {slug}`：
-确认后执行：
+先展示将被删除的完整路径和 meta.json 中的 name，用户明确确认后执行：
 ```bash
-rm -rf exes/{slug}
+python3 ${CLAUDE_SKILL_DIR}/tools/skill_writer.py --action delete --slug {slug} --base-dir ./exes
 ```
+工具内部会校验 slug 格式、确认目标位于 base-dir 之内且确实是一个前任 Skill 目录。**不要直接拼接 `rm -rf` 命令。**
 
 ---
 ---
@@ -617,7 +618,8 @@ python3 ${CLAUDE_SKILL_DIR}/tools/version_manager.py --action rollback --slug {s
 ```
 
 `/delete-ex {slug}`:
-After confirmation:
+First show the full path to be deleted and the name from meta.json, then after explicit user confirmation:
 ```bash
-rm -rf exes/{slug}
+python3 ${CLAUDE_SKILL_DIR}/tools/skill_writer.py --action delete --slug {slug} --base-dir ./exes
 ```
+The tool validates the slug format, confirms the target resolves inside base-dir, and checks it is actually an ex Skill directory. **Never construct raw `rm -rf` commands.**
